@@ -31,6 +31,15 @@ class Porfolio:
 
     def rebalance_check(self) -> dict[Ticker, float]:
         adjustments_to_make: dict[Ticker, float] = {}
+
+
+        allocation_names=set(self.allocated_stocks.keys())
+        stock_names=set(self.stocks.keys())
+        if not allocation_names.issubset(stock_names):
+            
+            raise Exception(f'Expecting to buy/sell stock we havent encountered. Add it to Portfolio.stocks with amount=0. \nMissing: {allocation_names-stock_names}')
+
+
         for stock in self.stocks.values():
             target_percentage = self.allocated_stocks[stock.name]
             if not (0 < target_percentage < 1):
@@ -135,8 +144,27 @@ def case3():
     print(info)
 
 
+def case4():
+    print("Case 4: Missing Stock for allocation")
+    print("------")
+
+    port = Porfolio()
+    port.add_stock_position(Stock(Ticker.Meta, 100, 2))
+    port.upsert_stock_allocation(Ticker.Meta, 0.5)
+    port.upsert_stock_allocation(Ticker.Apple, 0.5)
+
+    print(port)
+    try:
+        info = port.rebalance_check()
+    except Exception as e:
+        print(e)
+
+
+
 case1()
 print("\n########\n")
 case2()
 print("\n########\n")
 case3()
+print("\n########\n")
+case4()
