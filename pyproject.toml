@@ -1,0 +1,7 @@
+[project]
+name = "Fintual"
+version = "0.1.0"
+description = "Este es buen codigo"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
